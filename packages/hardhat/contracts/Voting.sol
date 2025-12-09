@@ -3,6 +3,7 @@ pragma solidity >=0.8.0 <0.9.0;
 
 import { LeanIMT, LeanIMTData } from "@zk-kit/lean-imt.sol/LeanIMT.sol";
 import { Ownable } from "@openzeppelin/contracts/access/Ownable.sol";
+
 /// Checkpoint 6 //////
 // import {IVerifier} from "./Verifier.sol";
 
@@ -30,6 +31,10 @@ contract Voting is Ownable {
     uint256 private s_noVotes;
 
     /// Checkpoint 2 //////
+    mapping(uint256 => bool) private s_commitments; // save commitments to avoid double votes
+    mapping(address => bool) private s_hasRegistered; // mark voters who have registered
+
+    LeanIMTData private s_tree; // merkle tree to store commitments
 
     /// Checkpoint 6 //////
 
@@ -85,6 +90,20 @@ contract Voting is Ownable {
      */
     function register(uint256 _commitment) public {
         /// Checkpoint 2 //////
+        // Question 1
+        if (!s_voters[msg.sender] || s_hasRegistered[msg.sender]) {
+            revert Voting__NotAllowedToVote();
+        }
+        // Question 2
+        if (s_commitments[_commitment]) {
+            revert Voting__CommitmentAlreadyAdded(_commitment);
+        }
+        // Question 3
+        s_commitments[_commitment] = true;
+        s_hasRegistered[msg.sender] = true;
+        // Question 4
+        s_tree.insert(_commitment);
+        emit NewLeaf(s_tree.size - 1, _commitment);
     }
 
     /**
@@ -124,14 +143,14 @@ contract Voting is Ownable {
         yesVotes = s_yesVotes;
         noVotes = s_noVotes;
         /// Checkpoint 2 //////
-        // size = s_tree.size;
-        // depth = s_tree.depth;
-        // root = s_tree.root();
+        size = s_tree.size;
+        depth = s_tree.depth;
+        root = s_tree.root();
     }
 
     function getVoterData(address _voter) public view returns (bool voter, bool registered) {
         voter = s_voters[_voter];
-        // /// Checkpoint 2 //////
-        // registered = s_hasRegistered[_voter];
+        /// Checkpoint 2 //////
+        registered = s_hasRegistered[_voter];
     }
 }

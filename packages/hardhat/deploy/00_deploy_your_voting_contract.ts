@@ -21,7 +21,7 @@ const deployYourVotingContract: DeployFunction = async function (hre: HardhatRun
   const { deployer } = await hre.getNamedAccounts();
   const { deploy } = hre.deployments;
 
-  const ownerAddress = "0x0000000000000000000000000000000000000001";
+  const ownerAddress = "0xdbD2bA19030a57431B3EB714784f1Bd68ECFf46D";
 
   /// checkpoint 6 //////
   const verifierAddress = "0x0000000000000000000000000000000000000002"; // placeholder
@@ -32,21 +32,21 @@ const deployYourVotingContract: DeployFunction = async function (hre: HardhatRun
   // });
 
   /// checkpoint 2 //////
-  const leanIMTAddress = "0x0000000000000000000000000000000000000003"; // placeholder
-  // const poseidon3 = await deploy("PoseidonT3", {
-  //   from: deployer,
-  //   log: true,
-  //   autoMine: true,
-  // });
+  //   const leanIMTAddress = "0x0000000000000000000000000000000000000003"; // placeholder
+  const poseidon3 = await deploy("PoseidonT3", {
+    from: deployer,
+    log: true,
+    autoMine: true,
+  });
 
-  // const leanIMT = await deploy("LeanIMT", {
-  //   from: deployer,
-  //   log: true,
-  //   autoMine: true,
-  //   libraries: {
-  //     PoseidonT3: poseidon3.address,
-  //   },
-  // });
+  const leanIMT = await deploy("LeanIMT", {
+    from: deployer,
+    log: true,
+    autoMine: true,
+    libraries: {
+      PoseidonT3: poseidon3.address,
+    },
+  });
 
   await deploy("Voting", {
     from: deployer,
@@ -59,7 +59,7 @@ const deployYourVotingContract: DeployFunction = async function (hre: HardhatRun
     autoMine: true,
     libraries: {
       /// checkpoint 2 //////
-      LeanIMT: leanIMTAddress,
+      LeanIMT: leanIMT.address,
     },
   });
 };

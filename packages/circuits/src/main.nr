@@ -19,6 +19,10 @@ fn main(
     // siblings: [Field; 16],
 ) {
     ////// Checkpoint 3 //////
+    // Question 1
+    assert(nullifier_hash == hash_1([nullifier]));
+    // Question 2
+    let commitment: Field = hash_2([nullifier, secret]);
 
     ////// Checkpoint 4 //////
 

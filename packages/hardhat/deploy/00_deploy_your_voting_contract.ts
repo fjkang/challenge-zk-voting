@@ -21,10 +21,9 @@ const deployYourVotingContract: DeployFunction = async function (hre: HardhatRun
   const { deployer } = await hre.getNamedAccounts();
   const { deploy } = hre.deployments;
 
-  const ownerAddress = "0xdbD2bA19030a57431B3EB714784f1Bd68ECFf46D";
+  const ownerAddress = "0x7f6Ba565e35BB23C307992feBD841D5b2d8c8011";
 
   /// checkpoint 6 //////
-  //   const verifierAddress = "0x0000000000000000000000000000000000000002"; // placeholder
   const verifier = await deploy("HonkVerifier", {
     from: deployer,
     log: true,
@@ -32,7 +31,6 @@ const deployYourVotingContract: DeployFunction = async function (hre: HardhatRun
   });
 
   /// checkpoint 2 //////
-  //   const leanIMTAddress = "0x0000000000000000000000000000000000000003"; // placeholder
   const poseidon3 = await deploy("PoseidonT3", {
     from: deployer,
     log: true,
